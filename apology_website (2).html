@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Januu 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Poppins,sans-serif;color:#702343}
+body{
+  min-height:100vh;overflow-x:hidden;
+  background:linear-gradient(135deg,#ffd8e8,#ffc1d9,#ffeaf2);
+}
+.page{display:none;min-height:100vh;padding:24px 16px;place-items:center}
+.page.active{display:grid;animation:fade .65s ease}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{
+  width:min(900px,100%);text-align:center;padding:38px 20px;
+  border-radius:30px;background:rgba(255,255,255,.43);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 20px 60px rgba(120,30,70,.15);backdrop-filter:blur(12px)
+}
+h1,h2,.script{font-family:Pacifico,cursive}
+h1{font-size:clamp(2.5rem,9vw,4.6rem);margin:0;color:#a62f64}
+h2{font-size:clamp(2rem,6vw,3rem);margin:0 0 10px;color:#a62f64}
+p{line-height:1.7}
+.buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+button{
+  border:0;border-radius:999px;padding:14px 23px;cursor:pointer;
+  color:#fff;background:linear-gradient(135deg,#e6538d,#b93670);
+  font:600 1rem Poppins;box-shadow:0 8px 20px rgba(185,54,112,.22);
+  transition:.25s
+}
+button:hover{transform:translateY(-3px) scale(1.03)}
+.calm{background:linear-gradient(135deg,#f18db4,#d65b91)}
+.status{
+  display:none;margin:22px auto 0;max-width:650px;padding:14px 18px;
+  background:rgba(255,255,255,.6);border-radius:18px;animation:pop .4s ease
+}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+.next{margin-top:25px}
+.gifts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:28px 0}
+.gift-wrap{display:flex;align-items:center;flex-direction:column;gap:12px}
+.gift{width:145px;height:125px;position:relative;cursor:pointer;transition:.3s}
+.gift:hover{transform:translateY(-7px) rotate(-2deg)}
+.box{position:absolute;left:15px;top:42px;width:115px;height:75px;background:#f477a5;border-radius:5px}
+.lid{position:absolute;left:3px;top:15px;width:139px;height:31px;background:#e84d87;border-radius:8px;z-index:2;transition:.4s}
+.ribbon-v{position:absolute;left:64px;top:15px;width:18px;height:102px;background:#ffe4ef;z-index:3}
+.ribbon-h{position:absolute;left:3px;top:21px;width:139px;height:15px;background:#ffe4ef;z-index:4}
+.bow{position:absolute;left:55px;top:0;width:38px;height:25px;background:#ffe4ef;border-radius:50%;z-index:5}
+.gift-msg{
+  display:none;max-width:210px;padding:13px;border-radius:17px;
+  background:rgba(255,255,255,.78);font:1rem Pacifico,cursive;
+  animation:pop .4s ease
+}
+.gift-wrap.open .gift-msg{display:block}
+.gift-wrap.open .lid{transform:translateY(-24px) rotate(-5deg)}
+.question{font:clamp(1.45rem,5vw,2.1rem) Pacifico,cursive;margin:25px 0}
+.rizz{font:clamp(2rem,7vw,4.2rem) Pacifico,cursive;color:#a62f64;line-height:1.35}
+.final{min-height:300px;display:grid;place-items:center}
+.final-text{font:clamp(2rem,7vw,4rem) Pacifico,cursive;color:#a62f64;max-width:850px;animation:word .8s ease}
+@keyframes word{from{opacity:0;transform:translateY(25px) scale(.95)}to{opacity:1;transform:none}}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:22px}
+.dot{width:8px;height:8px;border-radius:50%;background:#d85a8c;opacity:.3}
+.dot.on{opacity:1;transform:scale(1.3)}
+.heart{position:fixed;bottom:-30px;pointer-events:none;opacity:.45;animation:float 8s linear infinite}
+@keyframes float{to{transform:translateY(-115vh);opacity:0}}
+@media(max-width:850px){.gifts{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.gifts{grid-template-columns:1fr}.gift{width:145px}}
+
+  .final-love{position:relative;overflow:hidden;min-height:480px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+  .last-love{position:relative;z-index:2;font-size:clamp(3rem,11vw,6.5rem);line-height:1.25;text-shadow:0 5px 20px rgba(165,45,98,.15);animation:lovePop 1.1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes lovePop{0%{opacity:0;transform:scale(.55)}70%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+  .heart-rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .heart-rain span{position:absolute;bottom:-55px;font-size:clamp(1.5rem,4vw,2.8rem);opacity:0;animation:heartRise 6s linear infinite}
+  .heart-rain span:nth-child(1){left:5%;animation-delay:0s}
+  .heart-rain span:nth-child(2){left:13%;animation-delay:2.2s}
+  .heart-rain span:nth-child(3){left:21%;animation-delay:1s}
+  .heart-rain span:nth-child(4){left:29%;animation-delay:3.4s}
+  .heart-rain span:nth-child(5){left:37%;animation-delay:.7s}
+  .heart-rain span:nth-child(6){left:45%;animation-delay:2.8s}
+  .heart-rain span:nth-child(7){left:53%;animation-delay:1.5s}
+  .heart-rain span:nth-child(8){left:61%;animation-delay:3.8s}
+  .heart-rain span:nth-child(9){left:69%;animation-delay:.3s}
+  .heart-rain span:nth-child(10){left:77%;animation-delay:2.5s}
+  .heart-rain span:nth-child(11){left:85%;animation-delay:1.2s}
+  .heart-rain span:nth-child(12){left:93%;animation-delay:3.1s}
+  .heart-rain span:nth-child(13){left:17%;animation-delay:4.2s}
+  .heart-rain span:nth-child(14){left:73%;animation-delay:4.7s}
+  .heart-rain span:nth-child(15){left:39%;animation-delay:5s}
+  @keyframes heartRise{0%{transform:translateY(0) rotate(-12deg);opacity:0}12%{opacity:.85}85%{opacity:.8}100%{transform:translateY(-560px) rotate(18deg);opacity:0}}
+
+</style>
+</head>
+<body>
+
+<div class="heart" style="left:8%">💗</div><div class="heart" style="left:25%;animation-delay:2s">💖</div>
+<div class="heart" style="left:50%;animation-delay:4s">💕</div><div class="heart" style="left:75%;animation-delay:1s">💗</div>
+<div class="heart" style="left:90%;animation-delay:3s">💞</div>
+
+<!-- PAGE 1: INTRO ONLY -->
+<section id="page1" class="page active">
+  <div class="card">
+    <h1>Hey Januu 💗</h1>
+    <p class="subtitle">I made this little place just for you... because I have something I really want to say. 🥺</p>
+    <p class="cursive" style="font-size:1.4rem;margin-bottom:22px">So... how are you feeling?</p>
+
+    <div class="buttons">
+      <button onclick="showStatus('mad')">Still mad at me 😭</button>
+      <button class="calm" onclick="showStatus('calm')">Happy & calm 🥰</button>
+    </div>
+
+    <div id="status" class="status"></div>
+    <button class="next" id="continueBtn" style="display:none" onclick="go(2)">Open my apology 🎁</button>
+  </div>
+</section>
+
+<section id="page2" class="page">
+  <div class="card">
+    <h2>Little gifts for you 🎁</h2>
+    <p>Tap every box and open what's inside. 🥺💗</p>
+
+    <div class="gifts">
+      <div class="gift-wrap" onclick="openGift(this)">
+        <div class="gift"><div class="lid"></div><div class="box"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div></div>
+        <div class="gift-msg">I am damm sorry I didn't mean to hurt u januu😭</div>
+      </div>
+
+      <div class="gift-wrap" onclick="openGift(this)">
+        <div class="gift"><div class="lid"></div><div class="box"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div></div>
+        <div class="gift-msg">I know I made a mistake but baat itnak zyada ho jayegi mujhe ye nahi pata tha🙏.</div>
+      </div>
+
+      <div class="gift-wrap" onclick="openGift(this)">
+        <div class="gift"><div class="lid"></div><div class="box"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div></div>
+        <div class="gift-msg">pheli bar kisi ko mene itna hurt kia hai babe aur woo bhi tum thi jissse mene hurt kia hai.</div>
+      </div>
+
+      <div class="gift-wrap" onclick="openGift(this)">
+        <div class="gift"><div class="lid"></div><div class="box"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="bow"></div></div>
+        <div class="gift-msg">ice cream khana hai na janu😆 shyad ice cream kah ke he gussa thanda hoga😝.</div>
+      </div>
+    </div>
+
+    <button class="next" onclick="go(3)">Next ☕💗</button>
+  </div>
+</section>
+
+<section id="page3" class="page">
+  <div class="card">
+    <h2>One little question ☕💗</h2>
+    <p class="subtitle">Okay Januu, now I need to know your chai choice... 😌</p>
+    <p class="cursive" style="font-size:1.55rem;margin:18px 0">konsi chai penna pasand hai?</p>
+
+    <div class="buttons">
+      <button onclick="chaiAnswer('lal')">Lal chai ❤️</button>
+      <button class="calm" onclick="chaiAnswer('doodh')">Doodh chai 🥛</button>
+    </div>
+
+    <div id="chaiStatus" class="status"></div>
+    <button class="next" id="rizzBtn" style="display:none" onclick="go(4)">One last thing 💕</button>
+  </div>
+</section>
+
+<section id="page4" class="page">
+  <div class="card">
+    <div class="word-stage">
+      <div id="rizz" class="cursive" style="font-size:clamp(2rem,7vw,4rem);color:#a52d62">
+        They say the moon is beautiful tonight... but honestly, it still has to compete with you. 🌙💗
+      </div>
+      <p class="tiny">And yes... I mean you. 😌</p>
+    </div>
+
+    <button class="next" onclick="go(5)">Now read this 💞</button>
+  </div>
+</section>
+
+<section id="page5" class="page">
+  <div class="card">
+    <div class="word-stage">
+      <div id="word">ur bf will never hurt u again</div>
+      <div class="dots" id="dots"></div>
+      <p class="tiny">A little message from my heart 💗</p>
+    </div>
+
+    <button id="restart" onclick="go(1)" style="display:none">Read it again 💕</button>
+    <button id="lastPageBtn" class="next" onclick="go(6)" style="display:none">One final surprise 💗</button>
+  </div>
+</section>
+
+<script>
+function go(n){
+  document.querySelectorAll('.page').forEach(function(page){
+    page.classList.remove('active');
+  });
+
+  var target = document.getElementById('page' + n);
+  if(target) target.classList.add('active');
+
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  if(n === 5) startWords();
+}
+
+function showStatus(type){
+  var s = document.getElementById('status');
+  s.style.display = 'block';
+
+  if(type === 'mad'){
+    s.innerHTML = 'Okayyy 😭 I know... I really owe you an apology. Please open the gifts when you are ready. 💗';
+  } else {
+    s.innerHTML = 'Yayyy 🥹💗 Then let me still say sorry properly, because you deserve it.';
+  }
+
+  document.getElementById('continueBtn').style.display = 'inline-block';
+}
+
+function openGift(el){
+  el.classList.toggle('open');
+}
+
+function chaiAnswer(type){
+  var s = document.getElementById('chaiStatus');
+  s.style.display = 'block';
+
+  if(type === 'lal'){
+    s.innerHTML = 'Lal chai? 😌 Nice choice... ab gussa bhi lal chai ke saath thoda thanda kar do na 🥺❤️';
+  } else {
+    s.innerHTML = 'Doodh chai? 🥛😌 Perfect... ab ek cup mere saath, aur thoda sa smile bhi? 💗';
+  }
+
+  document.getElementById('rizzBtn').style.display = 'inline-block';
+}
+
+var messages = [
+  "ur bf will never hurt u again",
+  "now I will love u more and more and moreeee",
+  "everything happens happens for good babe😊",
+  "Ikuk",
+  "loveeee uuu ten thousand"
+];
+
+var index = 0;
+var timer = null;
+
+function startWords(){
+  clearInterval(timer);
+  index = 0;
+
+  var word = document.getElementById('word');
+  var dots = document.getElementById('dots');
+  var restart = document.getElementById('restart');
+
+  restart.style.display = 'none';
+  document.getElementById('lastPageBtn').style.display = 'none';
+
+  dots.innerHTML = messages.map(function(_, i){
+    return '<span class="dot ' + (i === 0 ? 'on' : '') + '"></span>';
+  }).join('');
+
+  word.textContent = messages[0];
+
+  timer = setInterval(function(){
+    index++;
+
+    if(index >= messages.length){
+      clearInterval(timer);
+      restart.style.display = 'inline-block';
+      document.getElementById('lastPageBtn').style.display = 'inline-block';
+      return;
+    }
+
+    word.style.animation = 'none';
+    void word.offsetWidth;
+    word.textContent = messages[index];
+    word.style.animation = 'wordIn .8s ease';
+
+    document.querySelectorAll('.dot').forEach(function(dot, i){
+      dot.classList.toggle('on', i === index);
+    });
+  }, 2600);
+}
+</script>
+
+<section id="page6" class="page">
+  <div class="card final-love">
+    <div class="heart-rain" aria-hidden="true">
+      <span>💗</span><span>💖</span><span>💕</span><span>💘</span><span>💞</span>
+      <span>❤️</span><span>💓</span><span>💗</span><span>💖</span><span>💕</span>
+      <span>💘</span><span>💞</span><span>❤️</span><span>💓</span><span>💗</span>
+    </div>
+    <h1 class="last-love">I lovee u janu 💗</h1>
+    <p class="cursive" style="font-size:1.35rem;margin-top:20px">More than all these little hearts. 🥹</p>
+    <button class="next" onclick="go(1)">Start again 💕</button>
+  </div>
+</section>
+
+</body>
+</html>
